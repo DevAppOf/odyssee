@@ -24,10 +24,9 @@ Développer une application web interactive permettant de rechercher, filtrer et
 
 **Explorateur de pays**
 
-### API utilisée
+### API utilisée : clé API gratuite nécessaire
 
-[restcountries](https://restcountries.com/v3.1)
-
+[restcountries V5](https://api.restcountries.com/countries/v5)
 Cette API permet de récupérer des informations sur les pays du monde : nom, capitale, etc.
 
 ### Fonctionnalités envisagées
