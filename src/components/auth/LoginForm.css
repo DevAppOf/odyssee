@@ -1,69 +1,62 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap");
 
-:root {
-  --vert: #13221e;
-  --creme: #f4f1e9;
-  --lime: #d3f572;
-  --gris: #6a756f;
-  --gris-clair: #929c97;
+.login-page {
+  --login-vert: #13221e;
+  --login-creme: #f4f1e9;
+  --login-lime: #d3f572;
+  --login-gris: #6a756f;
+  --login-gris-clair: #929c97;
 }
 
-.page,
-.page * ,
-.zone-form,
-.zone-form * {
-  box-sizing: border-box;
-}
-
-/* ---------- Mise en page : 2 colonnes ---------- */
-.page {
+/* ---------- 2 colonnes ---------- */
+.login-page {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  width: 100%;
   min-height: 100vh;
   font-family: "DM Sans", system-ui, sans-serif;
 }
 
 /* ---------- Panneau vert (gauche) ---------- */
-.marque {
+.login-marque {
   position: relative;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: 40px 75px;
-  color: var(--creme);
+  color: var(--login-creme);
   background:
     radial-gradient(circle at 65% 75%, rgba(45, 110, 80, 0.55), transparent 55%),
-    var(--vert);
+    var(--login-vert);
 }
 
-/* Les deux cercles décoratifs, en CSS pur */
-.marque::before,
-.marque::after {
+.login-marque::before,
+.login-marque::after {
   content: "";
   position: absolute;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 50%;
 }
-.marque::before {
+.login-marque::before {
   width: 1000px;
   height: 1000px;
   left: 60px;
   top: 140px;
 }
-.marque::after {
+.login-marque::after {
   width: 560px;
   height: 560px;
   left: 280px;
   top: 360px;
 }
 
-.marque > * {
+.login-marque > * {
   position: relative;
   z-index: 1;
 }
 
-.marque-contenu {
+.login-marque-contenu {
   display: flex;
   flex-direction: column;
   gap: 26px;
@@ -71,7 +64,7 @@
   margin-top: auto;
 }
 
-.surtitre {
+.login-surtitre {
   display: flex;
   align-items: center;
   gap: 11px;
@@ -79,16 +72,16 @@
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 2.5px;
-  color: var(--lime);
+  color: var(--login-lime);
 }
 
-.trait {
+.login-trait {
   width: 28px;
   height: 1px;
-  background: var(--lime);
+  background: var(--login-lime);
 }
 
-.grand-titre {
+.login-grand-titre {
   margin: 0;
   font-family: "Instrument Serif", serif;
   font-weight: 400;
@@ -97,19 +90,19 @@
   letter-spacing: -3.36px;
 }
 
-.grand-titre em {
+.login-grand-titre em {
   font-style: italic;
-  color: var(--lime);
+  color: var(--login-lime);
 }
 
-.marque-texte {
+.login-marque-texte {
   margin: 0;
   font-size: 15px;
   line-height: 1.75;
   color: rgba(255, 255, 255, 0.58);
 }
 
-.copyright {
+.login-copyright {
   margin: auto 0 0;
   padding-top: 40px;
   font-size: 9px;
@@ -117,20 +110,16 @@
 }
 
 /* ---------- Zone du formulaire (droite) ---------- */
-.zone-form {
+.login-zone {
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 40px 24px;
-  background: var(--creme);
+  background: var(--login-creme);
   font-family: "DM Sans", system-ui, sans-serif;
 }
 
-.zone-form.plein {
-  min-height: 100vh;
-}
-
-.formulaire {
+.login-formulaire {
   display: flex;
   flex-direction: column;
   gap: 22px;
@@ -138,8 +127,8 @@
   max-width: 420px;
 }
 
-/* Onglets Connexion / Inscription */
-.onglets {
+/* Onglets */
+.login-onglets {
   display: flex;
   gap: 4px;
   padding: 4px;
@@ -147,7 +136,7 @@
   border-radius: 999px;
 }
 
-.onglet {
+.login-onglet {
   flex: 1;
   padding: 12px 20px;
   border: none;
@@ -155,67 +144,67 @@
   background: transparent;
   font: 500 12px "DM Sans", sans-serif;
   letter-spacing: 0.2px;
-  color: var(--gris);
+  color: var(--login-gris);
   cursor: pointer;
   transition: background 0.2s, color 0.2s;
 }
 
-.onglet.actif {
-  background: var(--vert);
-  color: var(--creme);
+.login-onglet.login-actif {
+  background: var(--login-vert);
+  color: var(--login-creme);
 }
 
 /* Titre + sous-titre */
-.entete {
+.login-entete {
   display: flex;
   flex-direction: column;
   gap: 10px;
   padding-top: 14px;
 }
 
-.titre {
+.login-titre {
   margin: 0;
   font-family: "Instrument Serif", serif;
   font-weight: 400;
   font-size: 54px;
   line-height: 1.05;
   letter-spacing: -1.62px;
-  color: var(--vert);
+  color: var(--login-vert);
 }
 
-.titre em {
+.login-titre em {
   font-style: italic;
 }
 
-.sous-titre {
+.login-sous-titre {
   margin: 0;
   font-size: 13px;
   line-height: 21px;
-  color: var(--gris);
+  color: var(--login-gris);
 }
 
 /* Champs */
-.champs {
+.login-champs {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-.champ-groupe {
+.login-champ-groupe {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.etiquette {
+.login-etiquette {
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--gris);
+  color: var(--login-gris);
 }
 
-.champ {
+.login-champ {
   width: 100%;
   height: 52px;
   padding: 0 20px;
@@ -223,59 +212,59 @@
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.7);
   font: 400 13px "DM Sans", sans-serif;
-  color: var(--vert);
+  color: var(--login-vert);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.champ::placeholder {
-  color: var(--gris-clair);
+.login-champ::placeholder {
+  color: var(--login-gris-clair);
 }
 
-.champ:focus {
+.login-champ:focus {
   outline: none;
-  border-color: var(--vert);
+  border-color: var(--login-vert);
   box-shadow: 0 0 0 3px rgba(19, 34, 30, 0.1);
 }
 
 /* Mot de passe oublié */
-.oublie {
+.login-oublie {
   align-self: flex-end;
   padding: 0;
   border: none;
   background: none;
   font: 500 12px "DM Sans", sans-serif;
-  color: var(--gris);
+  color: var(--login-gris);
   text-decoration: underline;
   cursor: pointer;
 }
 
-/* Case à cocher */
-.conditions {
+/* Conditions */
+.login-conditions {
   display: flex;
   align-items: center;
   gap: 12px;
   font-size: 12px;
   line-height: 18px;
-  color: var(--gris);
+  color: var(--login-gris);
 }
 
-.conditions input {
+.login-conditions input {
   flex-shrink: 0;
   width: 18px;
   height: 18px;
-  accent-color: var(--vert);
+  accent-color: var(--login-vert);
 }
 
 /* Erreur */
-.erreur {
+.login-erreur {
   margin: 0;
   font-size: 12px;
   color: #b3261e;
 }
 
 /* Boutons */
-.btn-principal,
-.btn-secondaire {
+.login-btn-principal,
+.login-btn-secondaire {
   height: 52px;
   border-radius: 999px;
   font: 500 13px "DM Sans", sans-serif;
@@ -284,38 +273,38 @@
   transition: opacity 0.2s, background 0.2s, transform 0.2s;
 }
 
-.btn-principal {
+.login-btn-principal {
   border: none;
-  background: var(--vert);
-  color: var(--creme);
+  background: var(--login-vert);
+  color: var(--login-creme);
 }
 
-.btn-principal:hover {
+.login-btn-principal:hover {
   opacity: 0.9;
   transform: translateY(-1px);
 }
 
-.btn-secondaire {
+.login-btn-secondaire {
   border: 1px solid rgba(19, 34, 30, 0.22);
   background: transparent;
-  color: var(--vert);
+  color: var(--login-vert);
 }
 
-.btn-secondaire:hover {
+.login-btn-secondaire:hover {
   background: rgba(19, 34, 30, 0.05);
 }
 
-/* Séparateur « ou » : les deux traits sont faits en CSS pur */
-.separateur {
+/* Séparateur « ou » */
+.login-separateur {
   display: flex;
   align-items: center;
   gap: 14px;
   font-size: 11px;
-  color: var(--gris-clair);
+  color: var(--login-gris-clair);
 }
 
-.separateur::before,
-.separateur::after {
+.login-separateur::before,
+.login-separateur::after {
   content: "";
   flex: 1;
   height: 1px;
@@ -323,52 +312,52 @@
 }
 
 /* Texte du bas */
-.bascule {
+.login-bascule {
   margin: 0;
   text-align: center;
   font-size: 12px;
-  color: var(--gris);
+  color: var(--login-gris);
 }
 
-.lien {
+.login-lien {
   padding: 0;
   border: none;
   background: none;
   font: 500 12px "DM Sans", sans-serif;
-  color: var(--vert);
+  color: var(--login-vert);
   text-decoration: underline;
   cursor: pointer;
 }
 
 /* ---------- Mobile ---------- */
 @media (max-width: 800px) {
-  .page {
+  .login-page {
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr;
-    background: var(--vert);
+    background: var(--login-vert);
   }
 
-  .marque {
+  .login-marque {
     justify-content: flex-start;
     padding: 22px 24px 44px;
   }
 
-  .marque-contenu {
+  .login-marque-contenu {
     margin-top: 0;
   }
 
-  .surtitre,
-  .marque-texte,
-  .copyright {
+  .login-surtitre,
+  .login-marque-texte,
+  .login-copyright {
     display: none;
   }
 
-  .grand-titre {
+  .login-grand-titre {
     font-size: 52px;
     letter-spacing: -1.82px;
   }
 
-  .marque::before {
+  .login-marque::before {
     width: 280px;
     height: 280px;
     left: auto;
@@ -376,7 +365,7 @@
     top: 30px;
   }
 
-  .marque::after {
+  .login-marque::after {
     width: 200px;
     height: 200px;
     left: auto;
@@ -384,17 +373,13 @@
     top: 70px;
   }
 
-  .zone-form {
+  .login-zone {
     align-items: flex-start;
     padding: 32px 24px 48px;
     border-radius: 28px 28px 0 0;
   }
 
-  .zone-form.plein {
-    border-radius: 0;
-  }
-
-  .titre {
+  .login-titre {
     font-size: 42px;
     letter-spacing: -1.26px;
   }

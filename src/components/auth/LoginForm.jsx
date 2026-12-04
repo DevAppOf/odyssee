@@ -1,89 +1,92 @@
-import "./LoginForm.css";  
+import "./LoginForm.css";
 import { useState } from "react";
+import { useNavigate } from "react-router";
 
 function LoginForm() {
+  const navigate = useNavigate();
   const [mode, setMode] = useState("connexion");
+  const [nom, setNom] = useState("");
   const [email, setEmail] = useState("");
   const [motDePasse, setMotDePasse] = useState("");
-  const [connecte, setConnecte] = useState(false);
+  const [accepte, setAccepte] = useState(false);
   const [erreur, setErreur] = useState("");
+
+  function changerMode(nouveauMode) {
+    setMode(nouveauMode);
+    setErreur("");
+  }
 
   function valider() {
     if (email === "" || motDePasse === "") {
       setErreur("Remplis tous les champs.");
       return;
     }
+    if (mode === "inscription" && (nom === "" || !accepte)) {
+      setErreur("Indique ton nom et accepte les conditions.");
+      return;
+    }
     setErreur("");
-    setConnecte(true);
-  }
-
-  if (connecte) {
-    return (
-        <main className="zone-form plein">
-      <div className="formulaire">
-        <h2 className="titre"> Bienvenue <em>{nom || email}</em></h2>
-        <button className="btn-principal" onClick={() => setConnecte(false)}>Se déconnecter</button>
-      </div>
-      </main>
-    );
+    localStorage.setItem("user", JSON.stringify({ nom, email }));
+    navigate("/");
   }
 
   return (
-      <div className="page">
-      <aside className="marque">
-        <div className="marque-contenu">
-          <p className="surtitre">
-            <span className="trait"></span>REJOIGNEZ L'AVENTURE
+    <div className="login-page">
+      <aside className="login-marque">
+        <div className="login-marque-contenu">
+          <p className="login-surtitre">
+            <span className="login-trait"></span>REJOIGNEZ L'AVENTURE
           </p>
-          <h1 className="grand-titre">
+          <h1 className="login-grand-titre">
             Gardez vos <br />
             <em>destinations.</em>
           </h1>
-          <p className="marque-texte">
+          <p className="login-marque-texte">
             Créez un compte pour enregistrer vos pays favoris et retrouver vos
             idées de voyage partout.
           </p>
         </div>
-        <p className="copyright">© 2025 ATLAS</p>
+        <p className="login-copyright">© 2025 ATLAS</p>
       </aside>
-<main className="zone-form">
-        <div className="formulaire">
-          <div className="onglets">
+
+      <main className="login-zone">
+        <div className="login-formulaire">
+          <div className="login-onglets">
             <button
-              className={mode === "connexion" ? "onglet actif" : "onglet"}
+              className={mode === "connexion" ? "login-onglet login-actif" : "login-onglet"}
               onClick={() => changerMode("connexion")}
             >
               Connexion
             </button>
             <button
-              className={mode === "inscription" ? "onglet actif" : "onglet"}
+              className={mode === "inscription" ? "login-onglet login-actif" : "login-onglet"}
               onClick={() => changerMode("inscription")}
             >
               Inscription
             </button>
           </div>
 
-          <div className="entete">
-            <h2 className="titre">
+          <div className="login-entete">
+            <h2 className="login-titre">
               {mode === "connexion" ? (
                 <>Bon <em>retour.</em></>
               ) : (
                 <>Créez votre <em>compte.</em></>
               )}
             </h2>
-            <p className="sous-titre">
+            <p className="login-sous-titre">
               {mode === "connexion"
                 ? "Connectez-vous pour retrouver vos pays enregistrés."
                 : "Rejoignez ATLAS pour enregistrer vos destinations préférées."}
             </p>
           </div>
 
-          <div className="champs">
+          <div className="login-champs">
             {mode === "inscription" && (
-              <label className="champ-groupe">
-                <span className="etiquette">Nom complet</span>
+              <label className="login-champ-groupe">
+                <span className="login-etiquette">Nom complet</span>
                 <input
-                  className="champ"
+                  className="login-champ"
                   type="text"
                   placeholder="Votre prénom et nom"
                   value={nom}
@@ -92,10 +95,10 @@ function LoginForm() {
               </label>
             )}
 
-            <label className="champ-groupe">
-              <span className="etiquette">E-mail</span>
+            <label className="login-champ-groupe">
+              <span className="login-etiquette">E-mail</span>
               <input
-                className="champ"
+                className="login-champ"
                 type="email"
                 placeholder="vous@exemple.com"
                 value={email}
@@ -103,10 +106,10 @@ function LoginForm() {
               />
             </label>
 
-            <label className="champ-groupe">
-              <span className="etiquette">Mot de passe</span>
+            <label className="login-champ-groupe">
+              <span className="login-etiquette">Mot de passe</span>
               <input
-                className="champ"
+                className="login-champ"
                 type="password"
                 placeholder={mode === "connexion" ? "••••••••" : "8 caractères minimum"}
                 value={motDePasse}
@@ -116,11 +119,11 @@ function LoginForm() {
           </div>
 
           {mode === "connexion" && (
-            <button className="oublie">Mot de passe oublié ?</button>
+            <button className="login-oublie">Mot de passe oublié ?</button>
           )}
 
           {mode === "inscription" && (
-            <label className="conditions">
+            <label className="login-conditions">
               <input
                 type="checkbox"
                 checked={accepte}
@@ -130,20 +133,20 @@ function LoginForm() {
             </label>
           )}
 
-          {erreur && <p className="erreur">{erreur}</p>}
+          {erreur && <p className="login-erreur">{erreur}</p>}
 
-          <button className="btn-principal" onClick={valider}>
+          <button className="login-btn-principal" onClick={valider}>
             {mode === "connexion" ? "Se connecter" : "Créer mon compte"}
           </button>
 
-          <div className="separateur">ou</div>
+          <div className="login-separateur">ou</div>
 
-          <button className="btn-secondaire">Continuer avec Google</button>
+          <button className="login-btn-secondaire">Continuer avec Google</button>
 
-          <p className="bascule">
+          <p className="login-bascule">
             {mode === "connexion" ? "Pas encore de compte ? " : "Déjà un compte ? "}
             <button
-              className="lien"
+              className="login-lien"
               onClick={() => changerMode(mode === "connexion" ? "inscription" : "connexion")}
             >
               {mode === "connexion" ? "S'inscrire" : "Se connecter"}
@@ -154,6 +157,5 @@ function LoginForm() {
     </div>
   );
 }
-
 
 export default LoginForm;
