@@ -1,0 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap');
+
+:root {
+  --vert-fonce: #13221e;
+  --texte: #17231f;
+  --vert-404: #365a47;
+  --vert-italique: #638675;
+  --gris: #626f66;
+  --creme: #f4f1e9;
+  --citron: #d3f572;
+  --marge: clamp(24px, 7vw, 106px);
+  --police-titre: 'Instrument Serif', Georgia, serif;
+  --police-texte: 'DM Sans', Arial, sans-serif;
+}
