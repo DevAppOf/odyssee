@@ -1,5 +1,12 @@
 import { useFetch } from "./hooks/useFetch";
 import { API_URL } from "./api/countries";
+import { Routes, Route } from 'react-router'
+import Layout from './components/layout/Layout.jsx'
+import HomePage from './pages/HomePage.jsx'
+import CountriesPage from './pages/CountriesPage.jsx'
+import CountryDetailPage from './pages/CountryDetailPage.jsx'
+import FavoritesPage from './pages/FavoritesPage.jsx'
+import NotFoundPage from './pages/NotFoundPage.jsx'
 
 function App() {
   const { donnees, chargement, erreur } = useFetch(
@@ -10,11 +17,22 @@ function App() {
   if (erreur) return <p>{erreur}</p>;
 
   return (
-    <ul>
-      {donnees.data.objects.map((pays) => (
-        <li key={pays.codes.alpha_3}>{pays.names.common}</li>
-      ))}
-    </ul>
+    <>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/pays" element={<CountriesPage />} />
+          <Route path="/pays/:code" element={<CountryDetailPage />} />
+          <Route path="/favoris" element={<FavoritesPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+      <ul>
+        {donnees.data.objects.map((pays) => (
+          <li key={pays.codes.alpha_3}>{pays.names.common}</li>
+        ))}
+      </ul>
+    </>
   );
 }
 
