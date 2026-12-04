@@ -1,0 +1,401 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap");
+
+:root {
+  --vert: #13221e;
+  --creme: #f4f1e9;
+  --lime: #d3f572;
+  --gris: #6a756f;
+  --gris-clair: #929c97;
+}
+
+.page,
+.page * ,
+.zone-form,
+.zone-form * {
+  box-sizing: border-box;
+}
+
+/* ---------- Mise en page : 2 colonnes ---------- */
+.page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+
+/* ---------- Panneau vert (gauche) ---------- */
+.marque {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px 75px;
+  color: var(--creme);
+  background:
+    radial-gradient(circle at 65% 75%, rgba(45, 110, 80, 0.55), transparent 55%),
+    var(--vert);
+}
+
+/* Les deux cercles décoratifs, en CSS pur */
+.marque::before,
+.marque::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+}
+.marque::before {
+  width: 1000px;
+  height: 1000px;
+  left: 60px;
+  top: 140px;
+}
+.marque::after {
+  width: 560px;
+  height: 560px;
+  left: 280px;
+  top: 360px;
+}
+
+.marque > * {
+  position: relative;
+  z-index: 1;
+}
+
+.marque-contenu {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  max-width: 606px;
+  margin-top: auto;
+}
+
+.surtitre {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  color: var(--lime);
+}
+
+.trait {
+  width: 28px;
+  height: 1px;
+  background: var(--lime);
+}
+
+.grand-titre {
+  margin: 0;
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  font-size: clamp(56px, 6.35vw, 96px);
+  line-height: 0.92;
+  letter-spacing: -3.36px;
+}
+
+.grand-titre em {
+  font-style: italic;
+  color: var(--lime);
+}
+
+.marque-texte {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.copyright {
+  margin: auto 0 0;
+  padding-top: 40px;
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ---------- Zone du formulaire (droite) ---------- */
+.zone-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  background: var(--creme);
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+
+.zone-form.plein {
+  min-height: 100vh;
+}
+
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+  max-width: 420px;
+}
+
+/* Onglets Connexion / Inscription */
+.onglets {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(19, 34, 30, 0.06);
+  border-radius: 999px;
+}
+
+.onglet {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  font: 500 12px "DM Sans", sans-serif;
+  letter-spacing: 0.2px;
+  color: var(--gris);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.onglet.actif {
+  background: var(--vert);
+  color: var(--creme);
+}
+
+/* Titre + sous-titre */
+.entete {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 14px;
+}
+
+.titre {
+  margin: 0;
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  font-size: 54px;
+  line-height: 1.05;
+  letter-spacing: -1.62px;
+  color: var(--vert);
+}
+
+.titre em {
+  font-style: italic;
+}
+
+.sous-titre {
+  margin: 0;
+  font-size: 13px;
+  line-height: 21px;
+  color: var(--gris);
+}
+
+/* Champs */
+.champs {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.champ-groupe {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.etiquette {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.champ {
+  width: 100%;
+  height: 52px;
+  padding: 0 20px;
+  border: 1px solid rgba(19, 34, 30, 0.14);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.7);
+  font: 400 13px "DM Sans", sans-serif;
+  color: var(--vert);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.champ::placeholder {
+  color: var(--gris-clair);
+}
+
+.champ:focus {
+  outline: none;
+  border-color: var(--vert);
+  box-shadow: 0 0 0 3px rgba(19, 34, 30, 0.1);
+}
+
+/* Mot de passe oublié */
+.oublie {
+  align-self: flex-end;
+  padding: 0;
+  border: none;
+  background: none;
+  font: 500 12px "DM Sans", sans-serif;
+  color: var(--gris);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Case à cocher */
+.conditions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--gris);
+}
+
+.conditions input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--vert);
+}
+
+/* Erreur */
+.erreur {
+  margin: 0;
+  font-size: 12px;
+  color: #b3261e;
+}
+
+/* Boutons */
+.btn-principal,
+.btn-secondaire {
+  height: 52px;
+  border-radius: 999px;
+  font: 500 13px "DM Sans", sans-serif;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: opacity 0.2s, background 0.2s, transform 0.2s;
+}
+
+.btn-principal {
+  border: none;
+  background: var(--vert);
+  color: var(--creme);
+}
+
+.btn-principal:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn-secondaire {
+  border: 1px solid rgba(19, 34, 30, 0.22);
+  background: transparent;
+  color: var(--vert);
+}
+
+.btn-secondaire:hover {
+  background: rgba(19, 34, 30, 0.05);
+}
+
+/* Séparateur « ou » : les deux traits sont faits en CSS pur */
+.separateur {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 11px;
+  color: var(--gris-clair);
+}
+
+.separateur::before,
+.separateur::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(19, 34, 30, 0.14);
+}
+
+/* Texte du bas */
+.bascule {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--gris);
+}
+
+.lien {
+  padding: 0;
+  border: none;
+  background: none;
+  font: 500 12px "DM Sans", sans-serif;
+  color: var(--vert);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 800px) {
+  .page {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    background: var(--vert);
+  }
+
+  .marque {
+    justify-content: flex-start;
+    padding: 22px 24px 44px;
+  }
+
+  .marque-contenu {
+    margin-top: 0;
+  }
+
+  .surtitre,
+  .marque-texte,
+  .copyright {
+    display: none;
+  }
+
+  .grand-titre {
+    font-size: 52px;
+    letter-spacing: -1.82px;
+  }
+
+  .marque::before {
+    width: 280px;
+    height: 280px;
+    left: auto;
+    right: -68px;
+    top: 30px;
+  }
+
+  .marque::after {
+    width: 200px;
+    height: 200px;
+    left: auto;
+    right: -28px;
+    top: 70px;
+  }
+
+  .zone-form {
+    align-items: flex-start;
+    padding: 32px 24px 48px;
+    border-radius: 28px 28px 0 0;
+  }
+
+  .zone-form.plein {
+    border-radius: 0;
+  }
+
+  .titre {
+    font-size: 42px;
+    letter-spacing: -1.26px;
+  }
+}
