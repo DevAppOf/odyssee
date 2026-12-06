@@ -1,35 +1,37 @@
-import "./LoginForm.css";  
+import "./LoginForm.css";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function LoginForm() {
+  const navigate = useNavigate();
   const [mode, setMode] = useState("connexion");
+  const [nom, setNom] = useState("");
   const [email, setEmail] = useState("");
   const [motDePasse, setMotDePasse] = useState("");
-  const [connecte, setConnecte] = useState(false);
+  const [accepte, setAccepte] = useState(false);
   const [erreur, setErreur] = useState("");
 
+  function changerMode(nouveauMode) {
+    setMode(nouveauMode);
+    setErreur("");
+  }
+
   function valider() {
-    if (email === "" || motDePasse === "") {
+    if (email === "" || motDePasse === "" || (mode === "inscription" && nom.trim() === "")) {
       setErreur("Remplis tous les champs.");
       return;
     }
+    if (mode === "inscription" && !accepte) {
+      setErreur("Accepte les conditions d'utilisation pour continuer.");
+      return;
+    }
     setErreur("");
-    setConnecte(true);
-  }
-
-  if (connecte) {
-    return (
-        <main className="zone-form plein">
-      <div className="formulaire">
-        <h2 className="titre"> Bienvenue <em>{nom || email}</em></h2>
-        <button className="btn-principal" onClick={() => setConnecte(false)}>Se déconnecter</button>
-      </div>
-      </main>
-    );
+    localStorage.setItem("user", JSON.stringify({ nom: nom.trim() || email, email }));
+    navigate("/");
   }
 
   return (
-      <div className="page">
+    <div className="page">
       <aside className="marque">
         <div className="marque-contenu">
           <p className="surtitre">
@@ -46,7 +48,7 @@ function LoginForm() {
         </div>
         <p className="copyright">© 2025 ATLAS</p>
       </aside>
-<main className="zone-form">
+      <main className="zone-form">
         <div className="formulaire">
           <div className="onglets">
             <button
@@ -154,6 +156,5 @@ function LoginForm() {
     </div>
   );
 }
-
 
 export default LoginForm;
