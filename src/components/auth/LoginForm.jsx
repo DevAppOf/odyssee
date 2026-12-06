@@ -1,6 +1,6 @@
 import "./LoginForm.css";
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import { useNavigate } from "react-router-dom";
 
 function LoginForm() {
   const navigate = useNavigate();
@@ -17,16 +17,20 @@ function LoginForm() {
   }
 
   function valider() {
-    if (email === "" || motDePasse === "") {
+    if (email === "" || motDePasse === "" || (mode === "inscription" && nom.trim() === "")) {
       setErreur("Remplis tous les champs.");
       return;
     }
-    if (mode === "inscription" && (nom === "" || !accepte)) {
+    if (mode === "inscription" && !accepte) {
       setErreur("Indique ton nom et accepte les conditions.");
       return;
     }
     setErreur("");
+<<<<<<< HEAD
     localStorage.setItem("user", JSON.stringify({ nom: nom || email, email }));
+=======
+    localStorage.setItem("user", JSON.stringify({ nom: nom.trim() || email, email }));
+>>>>>>> f3c8433f2deb6a548d6f4edbae850c82a3090f92
     navigate("/");
   }
 

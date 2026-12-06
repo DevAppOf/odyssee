@@ -1,6 +1,14 @@
 import "./SearchBar.css";
 
+<<<<<<< HEAD
 function SearchBar({ valeur, onChange, placeholder = "Rechercher un pays, une capitale..." }) {
+=======
+function SearchBar({
+  valeur,
+  onChange,
+  placeholder = "Rechercher un pays, une capitale...",
+}) {
+>>>>>>> f3c8433f2deb6a548d6f4edbae850c82a3090f92
   return (
     <label className="search-bar">
       <svg
@@ -22,6 +30,10 @@ function SearchBar({ valeur, onChange, placeholder = "Rechercher un pays, une ca
         className="search-bar__champ"
         type="search"
         placeholder={placeholder}
+<<<<<<< HEAD
+=======
+        aria-label={placeholder}
+>>>>>>> f3c8433f2deb6a548d6f4edbae850c82a3090f92
         value={valeur}
         onChange={(e) => onChange(e.target.value)}
       />
