@@ -1,0 +1,71 @@
+.countries-page {
+  background: #f4f1e9;
+  min-height: 100vh;
+  padding: 80px 24px;
+}
+
+.countries-page__contenu {
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.countries-page__titre {
+  margin: 0 0 48px;
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  font-size: clamp(48px, 6vw, 88px);
+  line-height: 0.95;
+  letter-spacing: -2px;
+  color: #13221e;
+}
+
+.countries-page__titre em {
+  font-style: italic;
+}
+
+.countries-page__compteur {
+  margin: 0 0 20px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #6a756f;
+}
+
+.countries-page__message {
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: #6a756f;
+}
+
+.countries-page__message--erreur {
+  color: #b3261e;
+}
+
+.countries-page__plus {
+  display: block;
+  margin: 48px auto 0;
+  padding: 16px 32px;
+  border: 1px solid rgba(19, 34, 30, 0.22);
+  border-radius: 999px;
+  background: transparent;
+  font: 500 13px "DM Sans", sans-serif;
+  letter-spacing: 0.3px;
+  color: #13221e;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.countries-page__plus:hover {
+  background: rgba(19, 34, 30, 0.05);
+}
+
+.countries-page__credit {
+  margin: 48px 0 0;
+  font-size: 11px;
+  text-align: center;
+  color: #6a756f;
+}
+
+.countries-page__credit a {
+  color: inherit;
+}
