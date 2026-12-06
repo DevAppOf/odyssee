@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import illustration from '../assets/illustration-404.svg'
+import illustration from '../assets/illustration-404.png'
 
 function NotFoundPage() {
   return (

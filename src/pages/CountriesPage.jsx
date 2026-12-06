@@ -2,6 +2,7 @@ import { useState } from "react";
 import useCountries from "../hooks/useCountries";
 import useCountryFilter from "../hooks/useCountryFilter";
 import SearchBar from "../components/home/SearchBar";
+import ContinentFilter from "../components/home/ContinentFilter";
 import CountryGrid from "../components/home/CountryGrid";
 import "./CountriesPage.css";
 
@@ -10,10 +11,11 @@ const PLUS = 9;
 
 function CountriesPage() {
   const [recherche, setRecherche] = useState("");
+  const [continent, setContinent] = useState("Tous");
   const [nombre, setNombre] = useState(AU_DEPART);
 
   const { pays, chargement, erreur } = useCountries();
-  const resultats = useCountryFilter(pays, recherche);
+  const resultats = useCountryFilter(pays, recherche, continent);
   const visibles = resultats.slice(0, nombre);
 
   function changerRecherche(texte) {
@@ -21,17 +23,38 @@ function CountriesPage() {
     setNombre(AU_DEPART);
   }
 
+  function changerContinent(nouveauContinent) {
+    setContinent(nouveauContinent);
+    setNombre(AU_DEPART);
+  }
+
   return (
-    <main className="countries-page">
-      <h1 className="countries-page__titre">Où partir ?</h1>
+    <main className="countries-page page">
+      <div className="destinations-entete">
+        <div>
+          <p className="surtitre">Destinations</p>
+          <h1 className="countries-page__titre">
+            Trouvez votre <em>ailleurs.</em>
+          </h1>
+        </div>
+        <p className="destinations-intro">
+          Des terres sauvages aux capitales vibrantes, découvrez une sélection
+          de pays qui ne demandent qu’à être vécus.
+        </p>
+      </div>
 
-      <SearchBar
-        valeur={recherche}
-        onChange={changerRecherche}
-        placeholder="Rechercher un pays ou une capitale"
-      />
+      <div className="barre-filtres">
+        <SearchBar
+          valeur={recherche}
+          onChange={changerRecherche}
+          placeholder="Rechercher un pays ou une capitale"
+        />
+        <ContinentFilter actif={continent} onChange={changerContinent} />
+      </div>
 
-      {chargement && <p className="countries-page__message">Chargement des pays…</p>}
+      {chargement && (
+        <p className="countries-page__message">Chargement des pays…</p>
+      )}
 
       {erreur && (
         <p className="countries-page__message countries-page__message--erreur">
@@ -46,7 +69,9 @@ function CountriesPage() {
           </p>
 
           {resultats.length === 0 ? (
-            <p className="countries-page__message">Aucun résultat pour « {recherche} ».</p>
+            <p className="countries-page__message">
+              Aucun résultat pour « {recherche} ».
+            </p>
           ) : (
             <CountryGrid pays={visibles} />
           )}
@@ -62,12 +87,16 @@ function CountriesPage() {
         </>
       )}
 
-     <p className="countries-page__credit">
-  Photos fournies par{" "}
-  <a href="https://unsplash.com" target="_blank" rel="noreferrer">Unsplash</a>
-  {" "}et{" "}
-  <a href="https://pixabay.com" target="_blank" rel="noreferrer">Pixabay</a>
-</p>
+      <p className="countries-page__credit">
+        Photos fournies par{" "}
+        <a href="https://unsplash.com" target="_blank" rel="noreferrer">
+          Unsplash
+        </a>{" "}
+        et{" "}
+        <a href="https://pixabay.com" target="_blank" rel="noreferrer">
+          Pixabay
+        </a>
+      </p>
     </main>
   );
 }
