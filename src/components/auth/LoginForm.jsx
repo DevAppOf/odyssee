@@ -1,6 +1,6 @@
 import "./LoginForm.css";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 function LoginForm() {
   const navigate = useNavigate();
