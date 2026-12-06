@@ -1,27 +1,36 @@
-import { useState, useEffect } from "react";
-import { API_OPTIONS } from "../api/countries";
+import { useEffect, useState } from "react";
 
-export function useFetch(url) {
+function useFetch(url, options) {
   const [donnees, setDonnees] = useState(null);
   const [chargement, setChargement] = useState(true);
   const [erreur, setErreur] = useState(null);
 
   useEffect(() => {
-    async function charger() {
-      setChargement(true);
-      setErreur(null);
-      try {
-        const reponse = await fetch(url, API_OPTIONS);
+    let annule = false;
+    setChargement(true);
+    setErreur(null);
+
+    fetch(url, options)
+      .then((reponse) => {
         if (!reponse.ok) throw new Error(`Erreur ${reponse.status}`);
-        setDonnees(await reponse.json());
-      } catch (e) {
-        setErreur(e.message);
-      } finally {
-        setChargement(false);
-      }
-    }
-    charger();
+        return reponse.json();
+      })
+      .then((json) => {
+        if (!annule) setDonnees(json);
+      })
+      .catch((e) => {
+        if (!annule) setErreur(e.message);
+      })
+      .finally(() => {
+        if (!annule) setChargement(false);
+      });
+
+    return () => {
+      annule = true;
+    };
   }, [url]);
 
   return { donnees, chargement, erreur };
 }
+
+export default useFetch;

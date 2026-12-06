@@ -26,7 +26,7 @@ function LoginForm() {
       return;
     }
     setErreur("");
-    localStorage.setItem("user", JSON.stringify({ nom, email }));
+    localStorage.setItem("user", JSON.stringify({ nom: nom || email, email }));
     navigate("/");
   }
 
