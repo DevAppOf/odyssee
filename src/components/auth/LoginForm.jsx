@@ -1,6 +1,6 @@
 import "./LoginForm.css";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 function LoginForm() {
   const navigate = useNavigate();
@@ -26,11 +26,7 @@ function LoginForm() {
       return;
     }
     setErreur("");
-<<<<<<< HEAD
-    localStorage.setItem("user", JSON.stringify({ nom: nom || email, email }));
-=======
     localStorage.setItem("user", JSON.stringify({ nom: nom.trim() || email, email }));
->>>>>>> f3c8433f2deb6a548d6f4edbae850c82a3090f92
     navigate("/");
   }
 
