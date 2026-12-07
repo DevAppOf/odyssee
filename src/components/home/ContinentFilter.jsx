@@ -1,5 +1,4 @@
-// La valeur doit être la même que le champ "continent" des pays,
-// qui est déjà traduit en français dans useCountries ("Afrique", "Amériques"…)
+import "./ContinentFilter.css";
 const continents = [
   { nom: 'Tous', valeur: 'Tous' },
   { nom: 'Afrique', valeur: 'Afrique' },
