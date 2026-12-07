@@ -33,6 +33,7 @@ const CHAMPS = [
   "memberships.eu",
   "memberships.un",
   "date.start_of_week",
+  "economy.gini_coefficient",
 ].join(",");
 
 const CHAMPS_VOISINS = "names.common,names.translations.fra,codes.alpha_2,codes.ccn3,flag.url_svg";
@@ -166,7 +167,16 @@ export function versFiche(p) {
     },
     ue: p.memberships?.eu ?? false,
     onu: p.memberships?.un ?? false,
+    gini: dernierGini(p.economy?.gini_coefficient),
   };
+}
+
+// { "2022": 31.2, "2023": 31.8 } → { valeur: 31.8, annee: 2023 }
+function dernierGini(parAnnee) {
+  const annees = Object.keys(parAnnee || {}).sort();
+  if (annees.length === 0) return null;
+  const annee = annees.at(-1);
+  return { valeur: parAnnee[annee], annee: Number(annee) };
 }
 
 function versVoisin(p) {

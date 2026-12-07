@@ -31,6 +31,7 @@ Développer une application web interactive permettant de rechercher, filtrer et
 | [REST Countries v5](https://restcountries.com) | `VITE_RESTCOUNTRIES_KEY` | Données des pays : nom, capitale, population, langues, monnaies, voisins… |
 | [Unsplash](https://unsplash.com/developers) | `VITE_UNSPLASH_KEY` | Photo de paysage de chaque pays (cherchée en premier) |
 | [Pixabay](https://pixabay.com/api/docs/) | `VITE_PIXABAY_KEY` | Photo de secours si Unsplash ne trouve rien |
+| [Banque mondiale](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392) | aucune (API libre) | Chiffres de la comparaison : PIB, espérance de vie, Internet, chômage, CO₂… |
 
 > REST Countries refuse les appels venant d'un site non autorisé : ajouter `localhost` (et l'adresse du site en ligne) dans les « allowed origins » de la clé, sur le tableau de bord REST Countries.
 
@@ -92,6 +93,7 @@ odyssee/
 │   │   ├── useFetch.js
 │   │   ├── useCountries.js
 │   │   ├── useCountry.js
+│   │   ├── useCountryStats.js
 │   │   ├── useCountryFilter.js
 │   │   ├── useCountryPhoto.js
 │   │   └── useFavorites.js
@@ -151,6 +153,7 @@ odyssee/
 | `FavoritesContext.jsx`  | Partage la liste des favoris dans toute l'application et l'enregistre dans `localStorage`.   |
 | `useFavorites.js`       | Donne accès aux favoris (`favoris`, `estFavori`, `basculerFavori`, `viderFavoris`).          |
 | `useCountry.js`         | Charge la fiche complète d'un pays (par son code) et la liste de ses voisins.                |
+| `useCountryStats.js`    | Récupère les indicateurs de la Banque mondiale d'un pays (PIB, espérance de vie…).           |
 | `HomePage.jsx`          | Affiche la page d'accueil et la liste des pays.                                              |
 | `CountryDetailPage.jsx` | Fiche d'un pays (`/pays/:code`) : chiffres clés, carte d'identité, voisins, liens.           |
 | `FavoritesPage.jsx`     | Liste des favoris (`/favoris`), message quand il n'y en a aucun, suggestions de pays.        |
