@@ -1,0 +1,39 @@
+.filtres {
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.filtre {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  font: 500 12px "DM Sans", sans-serif;
+  line-height: 1;
+  color: #6a756f;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.filtre:hover {
+  color: #13221e;
+  border-color: rgba(19, 34, 30, 0.2);
+}
+
+.filtre.actif {
+  background: #13221e;
+  color: #f4f1e9;
+  border-color: #13221e;
+}
+
+/* Écran moyen : les boutons peuvent passer à la ligne */
+@media (max-width: 900px) {
+  .filtres {
+    flex-wrap: wrap;
+  }
+}
