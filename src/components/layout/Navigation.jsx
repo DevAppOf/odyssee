@@ -7,6 +7,7 @@ function Navigation({ nombreFavoris = 0 }) {
       <Logo />
       <nav className="menu" aria-label="Menu principal">
         <NavLink to="/pays" className="lien">Explorer</NavLink>
+        <NavLink to="/comparer" className="lien">Comparer</NavLink>
         <Link to="/#inspiration" className="lien">Inspiration</Link>
       </nav>
       <NavLink

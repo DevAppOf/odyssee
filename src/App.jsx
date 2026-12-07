@@ -3,6 +3,8 @@ import Layout from './components/layout/Layout.jsx'
 import HomePage from './pages/HomePage.jsx'
 import CountriesPage from './pages/CountriesPage.jsx'
 import CountryDetailPage from './pages/CountryDetailPage.jsx'
+import FavoritesPage from './pages/FavoritesPage.jsx'
+import ComparePage from './pages/ComparePage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import LoginForm from './components/auth/LoginForm.jsx'
 
@@ -19,6 +21,8 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/pays" element={<CountriesPage />} />
         <Route path="/pays/:code" element={<CountryDetailPage />} />
+        <Route path="/favoris" element={<FavoritesPage />} />
+        <Route path="/comparer" element={<ComparePage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
