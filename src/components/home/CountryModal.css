@@ -1,0 +1,252 @@
+/* La fenêtre elle-même : transparente, la carte est dedans */
+.apercu {
+  width: min(540px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--texte);
+  overflow: visible;
+}
+
+.apercu::backdrop {
+  background: rgb(10 20 17 / 62%);
+  backdrop-filter: blur(3px);
+}
+
+.apercu[open] .apercu__carte {
+  animation: apercu-entree 0.25s ease-out;
+}
+
+@keyframes apercu-entree {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+.apercu__carte {
+  overflow: auto;
+  max-height: calc(100dvh - 32px);
+  border-radius: 6px;
+  background: var(--creme);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 35%);
+}
+
+/* ---------- Photo en haut ---------- */
+.apercu__haut {
+  position: relative;
+  height: 230px;
+  background: var(--vert-fonce);
+  color: white;
+}
+
+.apercu__haut::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(6 16 13 / 15%), rgb(5 15 12 / 85%));
+}
+
+.apercu__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.apercu__code,
+.apercu__fermer,
+.apercu__titre {
+  position: absolute;
+  z-index: 1;
+}
+
+.apercu__code {
+  top: 20px;
+  left: 20px;
+  padding: 7px 10px;
+  border: 1px solid rgb(255 255 255 / 40%);
+  border-radius: 99px;
+  font-size: 9px;
+  line-height: 13.5px;
+  letter-spacing: 1.8px;
+}
+
+.apercu__fermer {
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 50%;
+  background: rgb(19 34 30 / 45%);
+  color: white;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.apercu__fermer:hover {
+  background: var(--citron);
+  color: var(--vert-fonce);
+}
+
+.apercu__titre {
+  left: 24px;
+  right: 24px;
+  bottom: 20px;
+}
+
+.apercu__continent {
+  margin-bottom: 8px;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--citron);
+}
+
+.apercu__titre h2 {
+  font-size: clamp(40px, 8vw, 56px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- Contenu ---------- */
+.apercu__corps {
+  padding: 22px 24px 24px;
+}
+
+.apercu__officiel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--gris);
+}
+
+.apercu__officiel img {
+  flex: none;
+  width: 28px;
+  height: 19px;
+  border-radius: 2px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgb(23 35 31 / 10%);
+}
+
+.apercu__etat {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--gris);
+}
+
+.apercu__reperes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 18px;
+  border-top: 1px solid rgb(23 35 31 / 12%);
+}
+
+.apercu__reperes div {
+  padding: 12px 0;
+  border-bottom: 1px solid rgb(23 35 31 / 12%);
+}
+
+.apercu__reperes div:nth-child(odd) {
+  padding-right: 16px;
+}
+
+/* Le dernier repère prend toute la largeur s'il est seul sur sa ligne */
+.apercu__reperes div:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.apercu__reperes dt {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.apercu__reperes dd {
+  margin: 4px 0 0;
+  font-family: var(--police-titre);
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+.apercu__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.apercu__bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border: 1px solid rgb(19 34 30 / 25%);
+  border-radius: 999px;
+  font: 500 12px var(--police-texte);
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.apercu__bouton:hover {
+  background: #ecebe3;
+}
+
+.apercu__bouton--plein {
+  flex: 1;
+  border-color: var(--vert-fonce);
+  background: var(--vert-fonce);
+  color: var(--creme);
+}
+
+.apercu__bouton--plein:hover {
+  background: var(--vert-404);
+}
+
+.apercu__fermer:focus-visible,
+.apercu__bouton:focus-visible {
+  outline: 3px solid var(--vert-italique);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .apercu__haut {
+    height: 190px;
+  }
+  .apercu__corps {
+    padding: 18px 18px 20px;
+  }
+  .apercu__reperes dd {
+    font-size: 19px;
+  }
+  .apercu__bouton--plein {
+    flex-basis: 100%;
+  }
+  .apercu__actions > :not(.apercu__bouton--plein) {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apercu[open] .apercu__carte { animation: none; }
+  .apercu__fermer,
+  .apercu__bouton { transition: none; }
+}
+
+.apercu__actions .favori {
+  white-space: nowrap;
+}

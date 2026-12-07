@@ -94,3 +94,27 @@
   border-radius: 50%;
   font-size: 16px;
 }
+
+/* Bouton qui recouvre toute la carte (ouvre la petite fiche) */
+.country-card__lien {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.country-card__lien:focus-visible {
+  outline: 3px solid #d3f572;
+  outline-offset: -3px;
+}
+
+/* Le cœur passe au-dessus du lien pour rester cliquable */
+.country-card__favori {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 3;
+}
