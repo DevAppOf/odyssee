@@ -1,0 +1,76 @@
+.carte {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 900 / 560;
+}
+
+.carte--chargement {
+  background: #e4e7dc;
+  animation: carte-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes carte-pulse {
+  50% { opacity: 0.6; }
+}
+
+.carte__mer {
+  fill: #e9ebe2;
+}
+
+.carte__terre {
+  fill: #cdd8c9;
+  stroke: #f4f1e9;
+  stroke-width: 1;
+}
+
+.carte__terre--voisin {
+  fill: #c2cfbd;
+}
+
+.carte__pays {
+  fill: #2f4c3e;
+  stroke: #d3f572;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.carte__voisin,
+.carte__nom {
+  font-family: var(--police-texte);
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+
+.carte__voisin {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  fill: #6b7a6f;
+}
+
+.carte__nom {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  fill: #f4f1e9;
+}
+
+.carte__capitale circle {
+  fill: #d3f572;
+  stroke: #2f4c3e;
+  stroke-width: 2;
+}
+
+.carte__capitale text {
+  font-family: var(--police-texte);
+  font-size: 15px;
+  fill: #f4f1e9;
+  paint-order: stroke;
+  stroke: #2f4c3e;
+  stroke-width: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carte--chargement { animation: none; }
+}
