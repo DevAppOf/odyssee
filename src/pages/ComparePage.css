@@ -552,3 +552,4 @@
     display: none;
   }
 }
+em { display: block; color: var(--vert-italique); }
