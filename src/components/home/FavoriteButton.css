@@ -1,0 +1,79 @@
+.favori {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 999px;
+  font: 500 13px var(--police-texte);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.favori:active {
+  transform: scale(0.94);
+}
+
+.favori:focus-visible {
+  outline: 3px solid var(--citron);
+  outline-offset: 3px;
+}
+
+.favori__coeur {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  transition: fill 0.2s;
+}
+
+.favori--actif .favori__coeur {
+  fill: currentColor;
+}
+
+/* Petit rond sur les cartes (fond photo sombre) */
+.favori--icone {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgb(255 255 255 / 40%);
+  background: rgb(10 20 17 / 35%);
+  backdrop-filter: blur(6px);
+  color: white;
+}
+
+.favori--icone:hover {
+  border-color: var(--citron);
+  color: var(--citron);
+}
+
+.favori--icone.favori--actif {
+  border-color: var(--citron);
+  background: var(--citron);
+  color: var(--vert-fonce);
+}
+
+/* Bouton avec texte, sur la fiche du pays */
+.favori--texte {
+  height: 48px;
+  padding: 0 22px;
+  border: 1px solid rgb(255 255 255 / 40%);
+  background: transparent;
+  color: white;
+}
+
+.favori--texte:hover {
+  border-color: var(--citron);
+  color: var(--citron);
+}
+
+.favori--texte.favori--actif {
+  border-color: var(--citron);
+  background: var(--citron);
+  color: var(--vert-fonce);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .favori,
+  .favori__coeur {
+    transition: none;
+  }
+}
