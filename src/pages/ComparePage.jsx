@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router";
 import useCountries from "../hooks/useCountries";
 import useCountry from "../hooks/useCountry";
 import useFavorites from "../hooks/useFavorites";
+import useCountryStats from "../hooks/useCountryStats";
 import * as format from "../utils/format";
 import "./ComparePage.css";
 
@@ -242,6 +243,8 @@ function Comparaison({ a, b }) {
           <Reunies a={a} b={b} />
         </div>
       </section>
+
+      <Indicateurs a={a} b={b} />
     </>
   );
 }
@@ -336,6 +339,118 @@ function Reunies({ a, b }) {
         <span>d’habitants de plus pour {grand.nom}</span>
       </p>
     </figure>
+  );
+}
+
+// ---------- Économie et vie quotidienne ----------
+const entier = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
+const virgule = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+// 3 366 315 927 447 → "3 366 Md $" ; 650 000 000 → "650 M $"
+function dollars(n) {
+  if (n >= 1e9) return `${entier.format(n / 1e9)} Md $`;
+  if (n >= 1e6) return `${entier.format(n / 1e6)} M $`;
+  return `${entier.format(n)} $`;
+}
+
+// Chaque ligne : où trouver la valeur, comment l'écrire, et une courte explication
+const LIGNES_INDICATEURS = [
+  { cle: "pib", titre: "PIB", aide: "Richesse produite en un an", ecrire: dollars },
+  { cle: "pibHabitant", titre: "PIB par habitant", aide: "Le PIB divisé par la population", ecrire: (n) => `${entier.format(n)} $` },
+  { cle: "esperanceVie", titre: "Espérance de vie", aide: "À la naissance", ecrire: (n) => `${virgule.format(n)} ans` },
+  { cle: "internet", titre: "Accès à Internet", aide: "Part de la population", ecrire: (n) => `${virgule.format(n)} %` },
+  { cle: "urbain", titre: "Population urbaine", aide: "Part vivant en ville", ecrire: (n) => `${virgule.format(n)} %` },
+  { cle: "chomage", titre: "Chômage", aide: "Part des actifs sans emploi", ecrire: (n) => `${virgule.format(n)} %` },
+  { cle: "co2", titre: "CO₂ par habitant", aide: "Tonnes émises par an", ecrire: (n) => `${virgule.format(n)} t` },
+  { cle: "superficie", titre: "Superficie", aide: "Terres et eaux intérieures", ecrire: format.superficie },
+  { cle: "densite", titre: "Densité", aide: "Habitants au km²", ecrire: format.densite },
+  { cle: "gini", titre: "Inégalités (Gini)", aide: "0 = égalité parfaite, 100 = maximum", ecrire: (n) => virgule.format(n) },
+];
+
+// Rassemble les chiffres de la Banque mondiale et ceux de REST Countries
+function chiffres(pays, stats) {
+  return {
+    ...stats,
+    superficie: pays.superficie ? { valeur: pays.superficie } : undefined,
+    densite: pays.densite ? { valeur: pays.densite } : undefined,
+    gini: pays.gini || undefined,
+  };
+}
+
+function Indicateurs({ a, b }) {
+  const statsA = useCountryStats(a.code);
+  const statsB = useCountryStats(b.code);
+  const chargement = statsA.chargement || statsB.chargement;
+
+  const ca = chiffres(a, statsA.stats);
+  const cb = chiffres(b, statsB.stats);
+  const lignes = LIGNES_INDICATEURS.filter((l) => ca[l.cle] || cb[l.cle]);
+
+  const annees = [ca, cb].flatMap((c) => Object.values(c).map((v) => v?.annee)).filter(Boolean);
+  const debut = Math.min(...annees);
+  const fin = Math.max(...annees);
+  const periode = annees.length === 0 ? null : debut === fin ? `${fin}` : `${debut}–${fin}`;
+
+  return (
+    <section className="comparer-bloc" aria-labelledby="titre-indicateurs">
+      <div className="comparer-bloc__entete">
+        <h2 id="titre-indicateurs">L’économie et la vie quotidienne</h2>
+        <p>{chargement ? "Chargement…" : `${lignes.length} indicateurs`}</p>
+      </div>
+
+      {chargement ? (
+        <p className="comparer-message" role="status">Chargement des indicateurs…</p>
+      ) : (
+        <table className="comparer-tableau comparer-indicateurs">
+          <thead>
+            <tr>
+              <th scope="col">Indicateurs</th>
+              <th scope="col"><Pays pays={a} /></th>
+              <th scope="col"><Pays pays={b} /></th>
+            </tr>
+          </thead>
+          <tbody>
+            {lignes.map((l) => {
+              const va = ca[l.cle]?.valeur;
+              const vb = cb[l.cle]?.valeur;
+              const max = Math.max(va ?? 0, vb ?? 0);
+              return (
+                <tr key={l.cle}>
+                  <th scope="row">
+                    <span className="indicateur__titre">{l.titre}</span>
+                    <span className="indicateur__aide">{l.aide}</span>
+                  </th>
+                  <Valeur valeur={va} max={max} ecrire={l.ecrire} cote="a" />
+                  <Valeur valeur={vb} max={max} ecrire={l.ecrire} cote="b" />
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      )}
+
+      <p className="comparer-note">
+        Sources : Banque mondiale{periode ? ` (dernières valeurs connues, ${periode})` : ""} et REST
+        Countries. Montants en dollars américains courants.
+      </p>
+    </section>
+  );
+}
+
+function Valeur({ valeur, max, ecrire, cote }) {
+  if (valeur == null) {
+    return <td className="indicateur__vide">Non disponible</td>;
+  }
+  return (
+    <td>
+      <span className="indicateur__valeur">{ecrire(valeur)}</span>
+      <span className="indicateur__piste" aria-hidden="true">
+        <span
+          className={`indicateur__barre habitants__barre--${cote}`}
+          style={{ width: `${max ? Math.max((valeur / max) * 100, 2) : 0}%` }}
+        ></span>
+      </span>
+    </td>
   );
 }
 

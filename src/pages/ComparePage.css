@@ -497,3 +497,58 @@
 @media (prefers-reduced-motion: reduce) {
   .comparer-vs { transition: none; }
 }
+
+/* ---------- Économie et vie quotidienne ---------- */
+.comparer-indicateurs tbody th {
+  vertical-align: top;
+}
+
+.indicateur__titre {
+  display: block;
+  color: var(--texte);
+}
+
+.indicateur__aide {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--gris);
+}
+
+.indicateur__valeur {
+  display: block;
+  font-family: var(--police-titre);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.indicateur__piste {
+  display: block;
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 99px;
+  background: rgb(23 35 31 / 8%);
+  overflow: hidden;
+}
+
+.indicateur__barre {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+}
+
+.indicateur__vide {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--gris);
+}
+
+@media (max-width: 600px) {
+  .indicateur__valeur {
+    font-size: 17px;
+  }
+  .indicateur__aide {
+    display: none;
+  }
+}
