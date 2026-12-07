@@ -1,10 +1,12 @@
+// La valeur doit être la même que le champ "continent" des pays,
+// qui est déjà traduit en français dans useCountries ("Afrique", "Amériques"…)
 const continents = [
   { nom: 'Tous', valeur: 'Tous' },
-  { nom: 'Afrique', valeur: 'Africa' },
-  { nom: 'Amériques', valeur: 'Americas' },
-  { nom: 'Asie', valeur: 'Asia' },
+  { nom: 'Afrique', valeur: 'Afrique' },
+  { nom: 'Amériques', valeur: 'Amériques' },
+  { nom: 'Asie', valeur: 'Asie' },
   { nom: 'Europe', valeur: 'Europe' },
-  { nom: 'Océanie', valeur: 'Oceania' },
+  { nom: 'Océanie', valeur: 'Océanie' },
 ]
 
 function ContinentFilter({ actif, onChange }) {

@@ -70,7 +70,9 @@ function CountriesPage() {
 
           {resultats.length === 0 ? (
             <p className="countries-page__message">
-              Aucun résultat pour « {recherche} ».
+              {recherche.trim()
+                ? `Aucun résultat pour « ${recherche} »${continent !== "Tous" ? ` en ${continent}` : ""}.`
+                : "Aucun pays dans ce continent."}
             </p>
           ) : (
             <CountryGrid pays={visibles} />
