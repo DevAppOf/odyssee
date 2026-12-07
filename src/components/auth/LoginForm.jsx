@@ -1,9 +1,11 @@
 import "./LoginForm.css";
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 
 function LoginForm() {
   const navigate = useNavigate();
+  // Page demandée avant d'être renvoyé ici (ex. /favoris), sinon l'accueil
+  const depuis = useLocation().state?.depuis || "/";
   const [mode, setMode] = useState("connexion");
   const [nom, setNom] = useState("");
   const [email, setEmail] = useState("");
@@ -26,8 +28,8 @@ function LoginForm() {
       return;
     }
     setErreur("");
-    localStorage.setItem("user", JSON.stringify({ nom: nom.trim() || email, email }));
-    navigate("/");
+    sessionStorage.setItem("user", JSON.stringify({ nom: nom.trim() || email, email }));
+    navigate(depuis, { replace: true });
   }
 
   return (
