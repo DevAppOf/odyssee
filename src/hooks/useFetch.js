@@ -2,11 +2,20 @@ import { useEffect, useState } from "react";
 
 function useFetch(url, options) {
   const [donnees, setDonnees] = useState(null);
-  const [chargement, setChargement] = useState(true);
+  const [chargement, setChargement] = useState(Boolean(url));
   const [erreur, setErreur] = useState(null);
 
   useEffect(() => {
+    // Pas d'adresse (ex. aucun pays choisi) : on ne charge rien
+    if (!url) {
+      setDonnees(null);
+      setChargement(false);
+      setErreur(null);
+      return;
+    }
+
     let annule = false;
+    setDonnees(null);
     setChargement(true);
     setErreur(null);
 
