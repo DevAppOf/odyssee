@@ -1,23 +1,15 @@
 import { useEffect, useState } from "react";
 
+// Charge une adresse et renvoie { donnees, chargement, erreur }.
+// Sans adresse (ex. aucun pays choisi), on ne charge rien.
 function useFetch(url, options) {
-  const [donnees, setDonnees] = useState(null);
-  const [chargement, setChargement] = useState(Boolean(url));
-  const [erreur, setErreur] = useState(null);
+  // On retient pour quelle adresse on a reçu une réponse :
+  // tant qu'elle ne correspond pas à l'adresse actuelle, c'est que ça charge.
+  const [resultat, setResultat] = useState({ url: null, donnees: null, erreur: null });
 
   useEffect(() => {
-    // Pas d'adresse (ex. aucun pays choisi) : on ne charge rien
-    if (!url) {
-      setDonnees(null);
-      setChargement(false);
-      setErreur(null);
-      return;
-    }
-
+    if (!url) return;
     let annule = false;
-    setDonnees(null);
-    setChargement(true);
-    setErreur(null);
 
     fetch(url, options)
       .then((reponse) => {
@@ -25,21 +17,25 @@ function useFetch(url, options) {
         return reponse.json();
       })
       .then((json) => {
-        if (!annule) setDonnees(json);
+        if (!annule) setResultat({ url, donnees: json, erreur: null });
       })
       .catch((e) => {
-        if (!annule) setErreur(e.message);
-      })
-      .finally(() => {
-        if (!annule) setChargement(false);
+        if (!annule) setResultat({ url, donnees: null, erreur: e.message });
       });
 
     return () => {
       annule = true;
     };
+    // options est recréé à chaque rendu : on ne recharge que si l'adresse change
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [url]);
 
-  return { donnees, chargement, erreur };
+  const aJour = Boolean(url) && resultat.url === url;
+  return {
+    donnees: aJour ? resultat.donnees : null,
+    chargement: Boolean(url) && !aJour,
+    erreur: aJour ? resultat.erreur : null,
+  };
 }
 
 export default useFetch;
