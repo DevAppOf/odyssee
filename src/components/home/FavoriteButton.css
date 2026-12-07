@@ -77,3 +77,24 @@
     transition: none;
   }
 }
+
+/* Bouton avec texte sur fond clair (fiche du pays) */
+.favori--clair {
+  height: 40px;
+  padding: 0 18px;
+  border: 1px solid rgb(19 34 30 / 25%);
+  background: transparent;
+  color: var(--vert-fonce);
+  font-size: 12px;
+}
+
+.favori--clair:hover {
+  border-color: var(--vert-fonce);
+  background: rgb(19 34 30 / 5%);
+}
+
+.favori--clair.favori--actif {
+  border-color: var(--citron);
+  background: var(--citron);
+  color: var(--vert-fonce);
+}

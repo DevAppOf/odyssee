@@ -41,7 +41,7 @@ function FavoriteButton({ pays, variante = "icone" }) {
       >
         <path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.5 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.5 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" />
       </svg>
-      {variante === "texte" && (
+      {variante !== "icone" && (
         <span>{actif ? "Dans vos favoris" : "Ajouter aux favoris"}</span>
       )}
     </button>
