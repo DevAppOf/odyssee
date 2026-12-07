@@ -88,17 +88,6 @@ function CountriesPage() {
           )}
         </>
       )}
-
-      <p className="countries-page__credit">
-        Photos fournies par{" "}
-        <a href="https://unsplash.com" target="_blank" rel="noreferrer">
-          Unsplash
-        </a>{" "}
-        et{" "}
-        <a href="https://pixabay.com" target="_blank" rel="noreferrer">
-          Pixabay
-        </a>
-      </p>
     </main>
   );
 }
