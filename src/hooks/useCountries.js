@@ -1,5 +1,5 @@
 import useFetch from "./useFetch";
-import photosPays from "../data/photosPays";
+import photosPays from "./data/photosPays";
 
 const BASE = "https://api.restcountries.com/countries/v5";
 const CHAMPS = "names.common,names.translations.fra,codes.alpha_2,capitals,region,flag.url_svg";

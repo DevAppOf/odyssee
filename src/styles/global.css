@@ -48,8 +48,20 @@ a:focus-visible { outline: 3px solid var(--vert-italique); outline-offset: 3px; 
 .hero h1 { font-size: clamp(3.4rem, 7.7vw, 116px); line-height: 0.88; letter-spacing: -0.045em; margin-top: 24px; }
 .hero em { color: var(--citron); }
 .hero-description { max-width: 470px; margin: 32px 0; font-size: 15px; line-height: 1.75; color: rgb(255 255 255 / 65%); }
-.hero-lien { display: inline-flex; gap: 30px; padding-bottom: 10px; font-size: 12px; font-weight: 500; border-bottom: 1px solid rgb(255 255 255 / 38%); }
 .decouvrir { position: absolute; left: clamp(24px, 5vw, 76px); bottom: 60px; padding-left: 10px; border-left: 1px solid; font-size: 10px; line-height: 35px; letter-spacing: 2.4px; text-transform: uppercase; opacity: 0.45; }
+
+/* lien vers explorer  */
+.hero-lien {
+  display: inline-flex;
+  align-items: center;
+  gap: 30px;
+  padding-bottom: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  border-bottom: 1px solid rgb(255 255 255 / 38%);
+  transition: gap 0.3s, border-color 0.3s;
+}
+.hero-lien:hover { gap: 42px; border-color: var(--citron); }
 
 /* Globe décoratif */
 .globe {

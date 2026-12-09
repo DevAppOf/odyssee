@@ -6,7 +6,6 @@ function HomePage() {
   return (
     <>
       <Hero />
-      {/* La liste d'Aliou, placée ici comme sur la maquette */}
       <CountriesPage />
       <QuoteSection />
     </>
