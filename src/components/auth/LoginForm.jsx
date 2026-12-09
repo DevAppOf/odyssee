@@ -48,7 +48,7 @@ function LoginForm() {
             idées de voyage partout.
           </p>
         </div>
-        <p className="login-copyright">© 2025 ATLAS</p>
+        <p className="login-copyright">© 2026 ODYSSEE</p>
       </aside>
 
       <main className="login-zone">
@@ -79,7 +79,7 @@ function LoginForm() {
             <p className="login-sous-titre">
               {mode === "connexion"
                 ? "Connectez-vous pour retrouver vos pays enregistrés."
-                : "Rejoignez ATLAS pour enregistrer vos destinations préférées."}
+                : "Rejoignez ODYSEE pour enregistrer vos destinations préférées."}
             </p>
           </div>
 

@@ -23,7 +23,7 @@ function QuoteSection() {
           )}
       </blockquote>
       <button
-        className="btn btn-outline-primary"
+        className="bouton citation-bouton"
         onClick={() => setIndex(indexAleatoire(index))}
       >
         Nouvelle citation

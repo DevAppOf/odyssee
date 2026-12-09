@@ -194,3 +194,18 @@ a:focus-visible { outline: 3px solid var(--vert-italique); outline-offset: 3px; 
   .barre-filtres { margin-top: 32px; }
   .recherche { flex: none; max-width: none; }
 }
+/* bouton citation  */
+.citation .citation-bouton {
+  width: auto;
+  height: 44px;
+  margin: 0 0 20px;
+  padding: 0 22px;
+  border: 0;
+  font-family: var(--police-texte);
+  cursor: pointer;
+}
+
+.citation-bouton:focus-visible {
+  outline: 2px solid var(--vert-fonce);
+  outline-offset: 4px;
+}
