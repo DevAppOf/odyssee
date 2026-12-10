@@ -2,17 +2,15 @@
 
 ## 1. Présentation du projet
 
-**Odyssée** est une application web développée avec React qui permet aux utilisateurs d'explorer les pays du monde, de consulter leurs informations et de découvrir les différentes régions et continents.
+**Odyssée** est une application web développée avec React qui permet d’explorer les pays du monde, de consulter leurs informations et de découvrir les différentes régions et continents.
 
-L'application utilise l'API **REST Countries** pour récupérer les données des pays.
+L’application récupère les données des pays auprès de [REST Countries v5](https://api.restcountries.com/countries/v5).
 
 ## 2. Cahier des charges
 
-### Objectif du projet
+Développer une application web interactive permettant de rechercher des pays, de les filtrer par continent, de consulter leurs fiches et de les comparer.
 
-Développer une application web interactive permettant de rechercher, filtrer et consulter les informations des pays du monde.
-
-## 3. Groupes et sujet
+## 3. Groupe et sujet
 
 ### Groupe
 
@@ -24,159 +22,191 @@ Développer une application web interactive permettant de rechercher, filtrer et
 
 **Explorateur de pays**
 
-### API utilisées : 3 clés gratuites nécessaires
+### API utilisées
 
 | API | Variable dans `.env` | Rôle |
 | --- | --- | --- |
-| [REST Countries v5](https://restcountries.com) | `VITE_RESTCOUNTRIES_KEY` | Données des pays : nom, capitale, population, langues, monnaies, voisins… |
-| [Unsplash](https://unsplash.com/developers) | `VITE_UNSPLASH_KEY` | Photo de paysage de chaque pays (cherchée en premier) |
-| [Pixabay](https://pixabay.com/api/docs/) | `VITE_PIXABAY_KEY` | Photo de secours si Unsplash ne trouve rien |
-| [Banque mondiale](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392) | aucune (API libre) | Chiffres de la comparaison : PIB, espérance de vie, Internet, chômage, CO₂… |
+| [REST Countries v5](https://api.restcountries.com/countries/v5) | `VITE_RESTCOUNTRIES_KEY` | Données des pays, notamment nom, capitale, population, langues, monnaies et voisins. |
+| [Unsplash](https://unsplash.com/developers) | `VITE_UNSPLASH_KEY` (facultative) | Première source de photos de paysages. |
+| [Pixabay](https://pixabay.com/api/docs/) | `VITE_PIXABAY_KEY` (facultative) | Source de photos de secours. |
+| [Banque mondiale](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392) | Aucune | Indicateurs de comparaison, dont le PIB, l’espérance de vie et le chômage. |
 
-> REST Countries refuse les appels venant d'un site non autorisé : ajouter `localhost` (et l'adresse du site en ligne) dans les « allowed origins » de la clé, sur le tableau de bord REST Countries.
+Dans **Allowed origins** de la clé REST Countries, ajoutez `localhost` pour le développement et `odyssee-delta.vercel.app` pour la production. Saisissez les noms d’hôte sans protocole ni chemin, séparés par des virgules.
 
-### Fonctionnalités envisagées
+### Fonctionnalités
 
-- Recherche d'un pays par son nom.
-- Filtrage des pays par continent.
-- Consultation de la fiche détaillée d'un pays.
-- Ajout de pays aux favoris, conservés après rechargement (`localStorage`).
-- Comparaison de deux pays côte à côte.
+- Rechercher un pays par son nom ou sa capitale.
+- Filtrer les pays par continent.
+- Consulter la fiche détaillée d’un pays et sa carte.
+- Ajouter des pays aux favoris, conservés dans le navigateur avec `localStorage`.
+- Comparer deux pays côte à côte.
+- Afficher une nouvelle citation de voyage au hasard.
 
 ## 4. Maquette des pages
 
-RAS
+[Consulter la maquette Odyssée sur Figma](https://www.figma.com/design/nx0y83tpWk1GfV2pYhXI96/Sans-titre?node-id=15-3&t=2M6pjGuUV7mwQ0mt-0)
+
+### Bannière d’accueil
+
+![Maquette de la bannière d’accueil avec un globe stylisé](./docs/maquettes/accueil-banniere.webp)
+
+### Accueil complet
+
+![Maquette de l’accueil avec la grille des destinations et la citation de voyage](./docs/maquettes/accueil-complet.webp)
+
+### Fiche pays et comparaison
+
+![Maquettes de la fiche de la France et de la comparaison France–Côte d’Ivoire](./docs/maquettes/fiche-et-comparaison.webp)
+
+### Page 404
+
+![Maquette de la page 404 avec une carte et un bouton de retour à l’accueil](./docs/maquettes/page-404.webp)
 
 ## 5. Arborescence du projet
 
 ```text
 odyssee/
-│
 ├── public/
-│
+│   ├── favicon.svg
+│   └── icons.svg
 ├── src/
-│   │
+│   ├── api/
+│   │   └── countries.js
 │   ├── assets/
-│   │   └── images/
-│   │
+│   │   ├── hero.png
+│   │   ├── illustration-404.png
+│   │   ├── logo.jpeg
+│   │   ├── logo.svg
+│   │   └── vite.svg
 │   ├── components/
-│   │   ├── layout/
-│   │   │   ├── Navigation.jsx
-│   │   │   └── Footer.jsx
-│   │   │
-│   │   ├── home/
-│   │   │   ├── Hero.jsx
-│   │   │   ├── SearchBar.jsx
-│   │   │   ├── ContinentFilter.jsx
-│   │   │   ├── CountryGrid.jsx
-│   │   │   ├── CountryCard.jsx
-│   │   │   ├── CountryModal.jsx
-│   │   │   ├── FavoriteButton.jsx
-│   │   │   └── QuoteSection.jsx
-│   │   │
+│   │   ├── auth/
+│   │   │   ├── LoginForm.css
+│   │   │   └── LoginForm.jsx
 │   │   ├── country/
+│   │   │   ├── CountryMap.css
 │   │   │   └── CountryMap.jsx
-│   │   │
-│   │   └── auth/
-│   │       ├── LoginForm.jsx
-│   │       ├── SignupForm.jsx
-│   │       └── InputField.jsx
-│   │
+│   │   ├── home/
+│   │   │   ├── ContinentFilter.css
+│   │   │   ├── ContinentFilter.jsx
+│   │   │   ├── CountryCard.css
+│   │   │   ├── CountryCard.jsx
+│   │   │   ├── CountryGrid.css
+│   │   │   ├── CountryGrid.jsx
+│   │   │   ├── CountryModal.css
+│   │   │   ├── CountryModal.jsx
+│   │   │   ├── FavoriteButton.css
+│   │   │   ├── FavoriteButton.jsx
+│   │   │   ├── Hero.jsx
+│   │   │   ├── QuoteSection.jsx
+│   │   │   ├── SearchBar.css
+│   │   │   └── SearchBar.jsx
+│   │   └── layout/
+│   │       ├── Footer.jsx
+│   │       ├── Layout.jsx
+│   │       ├── Logo.jsx
+│   │       └── Navigation.jsx
 │   ├── context/
-│   │   ├── favoritesStore.js
-│   │   └── FavoritesContext.jsx
-│   │
+│   │   ├── FavoritesContext.jsx
+│   │   └── favoritesStore.js
 │   ├── data/
-│   │   └── PhotosPays.js
-│   │
+│   │   ├── PhotosPays.js
+│   │   └── quotes.js
 │   ├── hooks/
-│   │   ├── useFetch.js
 │   │   ├── useCountries.js
 │   │   ├── useCountry.js
-│   │   ├── useCountryStats.js
 │   │   ├── useCountryFilter.js
 │   │   ├── useCountryPhoto.js
-│   │   └── useFavorites.js
-│   │
+│   │   ├── useCountryStats.js
+│   │   ├── useFavorites.js
+│   │   └── useFetch.js
 │   ├── pages/
-│   │   ├── HomePage.jsx
-│   │   ├── CountriesPage.jsx
-│   │   ├── CountryDetailPage.jsx
-│   │   ├── FavoritesPage.jsx
+│   │   ├── ComparePage.css
 │   │   ├── ComparePage.jsx
+│   │   ├── CountriesPage.css
+│   │   ├── CountriesPage.jsx
+│   │   ├── CountryDetailPage.css
+│   │   ├── CountryDetailPage.jsx
+│   │   ├── FavoritesPage.css
+│   │   ├── FavoritesPage.jsx
+│   │   ├── HomePage.jsx
 │   │   └── NotFoundPage.jsx
-│   │
+│   ├── styles/
+│   │   ├── global.css
+│   │   └── variables.css
 │   ├── utils/
 │   │   └── format.js
-│   │
-│   ├── styles/
-│   │   ├── variables.css
-│   │   └── global.css
-│   │
 │   ├── App.jsx
 │   └── main.jsx
-│
+├── .env.example
 ├── .gitignore
 ├── eslint.config.js
 ├── index.html
-├── package.json
 ├── package-lock.json
-├── vite.config.js
-└── README.md
+├── package.json
+├── README.md
+├── vercel.json
+└── vite.config.js
 ```
 
 ## 6. Rôle des principaux dossiers et fichiers
 
-| Dossier / Fichier    | Responsabilité                                                                                          |
-| -------------------- | ------------------------------------------------------------------------------------------------------- |
-| `public/`            | Contient les ressources statiques accessibles directement, sans traitement par Vite.                    |
-| `src/`               | Contient le code source principal de l'application.                                                     |
-| `assets/`            | Stocke les ressources visuelles du projet (images, illustrations, etc.).                                |
-| `components/`        | Regroupe les composants réutilisables de l'interface.                                                   |
-| `components/layout/` | Contient les éléments communs aux différentes pages : navigation et pied de page.                       |
-| `components/home/`   | Regroupe les composants propres à la page d'accueil : recherche, filtres, cartes et affichage des pays. |
-| `components/country/`| Contient la carte simplifiée affichée sur la fiche d'un pays.                                           |
-| `components/auth/`   | Contient les composants des formulaires de connexion et d'inscription.                                  |
-| `data/`              | Centralise les données relatives aux pays lorsque des données locales sont nécessaires.                 |
-| `hooks/`             | Regroupe la logique React réutilisable : récupération des données, filtres et favoris.                  |
-| `pages/`             | Contient les différentes pages accessibles par les routes de l'application.                             |
-| `styles/`            | Centralise les feuilles de style CSS et les variables graphiques.                                       |
+| Dossier | Responsabilité |
+| --- | --- |
+| `public/` | Ressources statiques servies directement, sans transformation par Vite. |
+| `src/` | Code source de l’application. |
+| `src/api/` | Configuration de l’API REST Countries. |
+| `src/assets/` | Images, logos et illustrations. |
+| `src/components/layout/` | Mise en page commune, navigation et pied de page. |
+| `src/components/home/` | Bandeau d’accueil, recherche, filtres, cartes pays, aperçu et citations. |
+| `src/components/country/` | Carte géographique de la fiche pays. |
+| `src/components/auth/` | Interface de connexion et d’inscription. |
+| `src/context/` | État partagé des favoris et accès au stockage local. |
+| `src/data/` | Données locales, dont les photos de pays et les citations. |
+| `src/hooks/` | Logique React réutilisable pour les données, les photos, les filtres et les favoris. |
+| `src/pages/` | Écrans associés aux routes de l’application. |
+| `src/utils/` | Fonctions utilitaires, dont le formatage des données en français. |
+| `src/styles/` | Styles globaux et variables CSS. |
 
-### Rôle des principaux fichiers
+### Principaux fichiers
 
-| Fichier                 | Responsabilité                                                                               |
-| ----------------------- | -------------------------------------------------------------------------------------------- |
-| `App.jsx`               | Configure les routes et organise les pages de l'application.                                 |
-| `main.jsx`              | Point d'entrée de l'application React.                                                       |
-| `useFetch.js`           | Gère la récupération des données depuis l'API ainsi que les états de chargement et d'erreur. |
-| `useCountryFilter.js`   | Gère la recherche et le filtrage des pays.                                                   |
-| `FavoritesContext.jsx`  | Partage la liste des favoris dans toute l'application et l'enregistre dans `localStorage`.   |
-| `useFavorites.js`       | Donne accès aux favoris (`favoris`, `estFavori`, `basculerFavori`, `viderFavoris`).          |
-| `useCountry.js`         | Charge la fiche complète d'un pays (par son code) et la liste de ses voisins.                |
-| `useCountryStats.js`    | Récupère les indicateurs de la Banque mondiale d'un pays (PIB, espérance de vie…).           |
-| `HomePage.jsx`          | Affiche la page d'accueil et la liste des pays.                                              |
-| `CountryDetailPage.jsx` | Fiche d'un pays (`/pays/:code`) : chiffres clés, carte d'identité, voisins, liens.           |
-| `FavoritesPage.jsx`     | Liste des favoris (`/favoris`), message quand il n'y en a aucun, suggestions de pays.        |
-| `ComparePage.jsx`       | Compare deux pays (`/comparer?a=FR&b=JP`) : tableau côte à côte, points communs, graphiques. |
-| `FavoriteButton.jsx`    | Bouton cœur pour ajouter / retirer un pays des favoris (sur les cartes et la fiche).         |
-| `CountryModal.jsx`      | Petite fiche qui s'ouvre au clic sur une carte (repères clés), avec un lien vers la fiche.   |
-| `CountryMap.jsx`        | Carte du pays, de ses voisins et de sa capitale (dessinée avec d3-geo, sans clé d'API).      |
-| `format.js`             | Met en forme les nombres, superficies et fuseaux horaires en français.                       |
-| `NotFoundPage.jsx`      | Affiche une page d'erreur lorsque l'utilisateur accède à une route inexistante.              |
-| `Navigation.jsx`        | Affiche le menu de navigation entre les pages.                                               |
-| `Footer.jsx`            | Affiche le pied de page de l'application.                                                    |
+| Fichier | Responsabilité |
+| --- | --- |
+| `main.jsx` | Démarre React et initialise le routeur et le contexte des favoris. |
+| `App.jsx` | Déclare les routes et vérifie la présence d’une session pour les pages protégées. |
+| `Layout.jsx` | Affiche la navigation, le contenu de la route et le pied de page. |
+| `LoginForm.jsx` | Gère le formulaire et la session de démonstration stockée dans `sessionStorage`. |
+| `useFetch.js` | Exécute les requêtes et expose les données, le chargement ou l’erreur. |
+| `useCountries.js` | Récupère la liste paginée des pays. |
+| `useCountry.js` | Charge la fiche d’un pays et la liste de ses voisins. |
+| `useCountryStats.js` | Récupère les indicateurs de la Banque mondiale. |
+| `useCountryPhoto.js` | Recherche et met en cache les photos des pays. |
+| `useCountryFilter.js` | Gère la recherche et le filtrage des pays. |
+| `FavoritesContext.jsx` | Partage les favoris dans l’application et les conserve dans `localStorage`. |
+| `useFavorites.js` | Donne accès à la liste et aux actions sur les favoris. |
+| `HomePage.jsx` | Affiche l’accueil avec les destinations et la section de citations. |
+| `CountriesPage.jsx` | Affiche la liste des pays, les filtres et la recherche. |
+| `CountryDetailPage.jsx` | Affiche la fiche détaillée d’un pays sur `/pays/:code`. |
+| `FavoritesPage.jsx` | Affiche les pays favoris et propose des destinations quand la liste est vide. |
+| `ComparePage.jsx` | Compare deux pays, par exemple sur `/comparer?a=FR&b=JP`. |
+| `FavoriteButton.jsx` | Ajoute ou retire un pays des favoris. |
+| `CountryModal.jsx` | Affiche un aperçu du pays avec un lien vers sa fiche. |
+| `CountryMap.jsx` | Dessine la carte du pays, de ses voisins et de sa capitale. |
+| `QuoteSection.jsx` | Affiche une citation de voyage et permet d’en choisir une autre au hasard. |
+| `format.js` | Met en forme les nombres, superficies et fuseaux horaires. |
+| `NotFoundPage.jsx` | Affiche la page 404 quand aucune route ne correspond. |
+| `Navigation.jsx` | Affiche le menu de navigation. |
+| `Footer.jsx` | Affiche le pied de page. |
+| `vercel.json` | Configure la réécriture vers `index.html` pour les accès directs aux routes React. |
 
 ## 7. Technologies utilisées
 
-- **React** : création de l'interface utilisateur.
-- **Vite** : environnement de développement et outil de construction.
-- **React Router** : gestion de la navigation entre les pages.
-- **JavaScript** : développement des fonctionnalités.
-- **CSS** : mise en forme et design de l'application.
-- **REST Countries API** : récupération des informations sur les pays.
-- **d3-geo, topojson-client et world-atlas** : dessin de la carte du pays sur sa fiche (fond Natural Earth, chargé seulement quand on ouvre une fiche).
-- **Git et GitHub** : gestion des versions et travail collaboratif.
-- **Vercel ou Netlify** : hébergement de l'application.
+- **React, JavaScript et CSS** pour l’interface et ses interactions.
+- **Vite** pour le développement et la compilation.
+- **React Router** pour la navigation.
+- **REST Countries v5** pour les données des pays.
+- **d3-geo, topojson-client et world-atlas** pour les cartes géographiques.
+- **Git et GitHub** pour la gestion de versions et le travail en groupe.
+- **Vercel** pour l’hébergement.
 
 ## 8. Installation et lancement du projet
 
@@ -188,27 +218,17 @@ odyssee/
 
 ### Installation
 
-Cloner le dépôt :
+Clonez le dépôt et installez les dépendances.
 
 ```bash
-git clone URL_DU_DEPOT
-```
-
-Accéder au dossier du projet :
-
-```bash
+git clone https://github.com/DevAppOf/odyssee.git
 cd odyssee
-```
-
-Créer le fichier `.env` à partir de `.env.example` et y mettre les 3 clés (voir « API utilisées »). Ce fichier n'est jamais envoyé sur GitHub.
-
-Installer les dépendances :
-
-```bash
 npm install
 ```
 
-Lancer le serveur de développement :
+Copiez `.env.example` vers `.env`, puis renseignez `VITE_RESTCOUNTRIES_KEY`. Les clés Unsplash et Pixabay servent à activer la recherche de photos. Gardez le fichier `.env` hors du dépôt Git.
+
+Lancez le serveur de développement.
 
 ```bash
 npm run dev
@@ -216,6 +236,7 @@ npm run dev
 
 ## 9. Déploiement
 
-**Plateforme de déploiement :** RAS
-
-**Lien de la version en ligne :** RAS
+| Information | Lien |
+| --- | --- |
+| Plateforme de déploiement | [Vercel](https://vercel.com/) |
+| Version en ligne | [Odyssée](https://odyssee-delta.vercel.app/) |
